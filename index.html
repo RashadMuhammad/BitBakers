@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Finance Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --color-primary: #F8F9FA;
+        --color-secondary: #FFFFFF;
+        --color-accent: #00B4D8;
+        --color-text-primary: #212529;
+        --color-text-secondary: #6C757D;
+        --color-success: #2A9D8F;
+        --color-danger: #E76F51;
+        --color-orange-400: #F4A261;
+        --color-highlight: rgba(0, 180, 216, 0.1);
+      }
+      html.dark {
+        --color-primary: #0D1B2A;
+        --color-secondary: #1B263B;
+        --color-accent: #00B4D8;
+        --color-text-primary: #E0E1DD;
+        --color-text-secondary: #778DA9;
+        --color-success: #2A9D8F;
+        --color-danger: #E76F51;
+        --color-orange-400: #F4A261;
+        --color-highlight: rgba(0, 180, 216, 0.1);
+      }
+      .recharts-tooltip-wrapper {
+        outline: none;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'primary': 'var(--color-primary)',
+              'secondary': 'var(--color-secondary)',
+              'accent': 'var(--color-accent)',
+              'text-primary': 'var(--color-text-primary)',
+              'text-secondary': 'var(--color-text-secondary)',
+              'success': 'var(--color-success)',
+              'danger': 'var(--color-danger)',
+              'orange': {
+                400: 'var(--color-orange-400)'
+              },
+              'highlight': 'var(--color-highlight)'
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+{
+  "imports": {
+    "uuid": "https://aistudiocdn.com/uuid@^13.0.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.23.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.2.1"
+  }
+}
+</script>
+<script>
+  // Prevents flash of unstyled content (FOUC) by applying the theme before render
+  (function() {
+    const theme = localStorage.getItem('theme');
+    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-primary text-text-primary transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

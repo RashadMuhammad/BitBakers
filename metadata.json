@@ -1,0 +1,5 @@
+{
+  "name": "AI Expense Tracker",
+  "description": "A beautiful and interactive single-page expense tracker with AI-powered features for smart categorization, spending insights, and receipt analysis.",
+  "requestFramePermissions": []
+}
